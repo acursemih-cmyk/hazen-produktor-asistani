@@ -1,0 +1,10 @@
+{
+  "name": "Hazen Prodüktör Asistanı",
+  "short_name": "Hazen Asistan",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e1017",
+  "theme_color": "#11131c",
+  "description": "Hazen rap prodüksiyon içerik stüdyosu",
+  "icons": []
+}

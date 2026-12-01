@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11131b"><meta name="description" content="Hazen Prodüktör Asistanı">
+  <link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css">
+  <title>Hazen Prodüktör Asistanı</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">H</div><div><b>HAZEN</b><small>PRODÜKTÖR ASİSTANI</small></div></div>
+    <nav>
+      <button class="nav active" data-view="dashboard">◫ <span>Genel Bakış</span></button>
+      <button class="nav" data-view="studio">✦ <span>İçerik Stüdyosu</span></button>
+      <button class="nav" data-view="calendar">▦ <span>Haftalık Plan</span></button>
+      <button class="nav" data-view="library">▤ <span>İçerik Arşivi</span></button>
+      <button class="nav" data-view="analytics">↗ <span>Performans</span></button>
+      <button class="nav" data-view="settings">⚙ <span>Ayarlar & Bağlantılar</span></button>
+    </nav>
+    <div class="side-note"><span class="dot"></span> Kontrollü yayın modu açık</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">HAZEN / CREATOR WORKSPACE</div><h1 id="pageTitle">Genel Bakış</h1></div><div class="top-actions"><span class="status"><i></i> Taslak modu</span><div class="avatar">HZ</div></div></header>
+    <section id="dashboard" class="view active">
+      <div class="welcome"><div><span class="eyebrow">PRODÜKSİYON MERKEZİ</span><h2>Yeni içeriklerini<br><em>üretmeye başla.</em></h2><p>Fikirden senaryoya, seslendirmeden onaylı paylaşıma kadar her şey tek yerde.</p><button class="primary" data-go="studio">＋ Yeni içerik oluştur</button></div><div class="hero-art"><div class="disc"></div><div class="wave">▂▅▃▇▅▂▆▃▇▂▅</div><span>BEAT<br>YOUR<br>LIMITS.</span></div></div>
+      <div class="stats"><article><small>BU HAFTAKİ TASLAK</small><strong id="draftCount">0</strong><span>Hazırlanan içerik</span></article><article><small>ONAY BEKLEYEN</small><strong id="pendingCount">0</strong><span>Kontrolün gerekiyor</span></article><article><small>YAYINLANAN</small><strong id="publishedCount">0</strong><span>Onaylı içerik</span></article><article><small>HAFTALIK HEDEF</small><strong>5<span class="muted"> / 5</span></strong><span>Reels paylaşımı</span></article></div>
+      <div class="section-head"><div><span class="eyebrow">İŞ AKIŞI</span><h3>Nasıl çalışır?</h3></div></div>
+      <div class="steps"><div><b>01</b><strong>Fikir & senaryo</strong><p>AI konu, hook ve 45 saniyelik metin hazırlar.</p></div><div><b>02</b><strong>Ses & görsel</strong><p>Türkçe seslendir ve kendi görüntülerini ekle.</p></div><div><b>03</b><strong>Kontrol</strong><p>Metni ve medya dosyalarını düzenle, onayla.</p></div><div><b>04</b><strong>Yayın & analiz</strong><p>Bağlantı kurulduğunda paylaş ve sonuçları izle.</p></div></div>
+      <div class="section-head"><div><span class="eyebrow">SON ÇALIŞMALAR</span><h3>İçeriklerin</h3></div><button class="text-btn" data-go="library">Tümünü gör →</button></div><div id="recentList" class="content-list empty">Henüz içerik oluşturmadın. İlk Reels taslağını hazırla.</div>
+    </section>
+
+    <section id="studio" class="view">
+      <div class="section-head"><div><span class="eyebrow">AI CONTENT STUDIO</span><h3>Yeni Reels taslağı</h3><p>Konuyu seç, senaryonu üret ve düzenle.</p></div></div>
+      <div class="studio-grid">
+        <div class="panel">
+          <label>İçerik konusu</label><input id="topic" list="topicList" placeholder="Örn. 808 bass neden profesyonel duyulmuyor?"><datalist id="topicList"></datalist>
+          <div class="two"><div><label>Video süresi</label><select id="duration"><option>45</option><option>30</option><option>60</option></select></div><div><label>İçerik kategorisi</label><select id="category"><option>FL Studio</option><option>BandLab</option><option>Trap / Drill</option><option>Mix & Mastering</option><option>Rap prodüksiyon analizi</option><option>Sample / Melodi</option></select></div></div>
+          <label>Anlatım tarzı</label><select id="tone"><option>Enerjik, öğretici ve samimi</option><option>Teknik ve profesyonel</option><option>Samimi, hızlı ve eğlenceli</option><option>Merak uyandıran ve vurucu</option></select>
+          <button class="primary full" id="generateBtn">✦ Yapay zekâyla senaryo oluştur</button><p class="hint" id="genStatus">AI üretimi için sunucuda OpenAI API anahtarı gerekir.</p>
+        </div>
+        <div class="panel editor">
+          <div class="editor-top"><div><label>Senaryo editörü</label><small>Oluşturduğun metni dilediğin gibi değiştir.</small></div><span class="tag">DÜZENLENEBİLİR</span></div>
+          <textarea id="script" placeholder="AI tarafından oluşturulan senaryo burada görünecek. İstersen kendin de yazabilirsin..."></textarea>
+          <div class="editor-actions"><button class="secondary" id="saveBtn">Taslağı kaydet</button><button class="secondary" id="voiceBtn">♫ Seslendir</button></div>
+          <audio id="audioPlayer" controls hidden></audio>
+        </div>
+      </div>
+      <div class="panel production">
+        <div><label>Görsel / video dosyası</label><p class="hint">Kendi DAW ekran kaydını, beat görüntünü veya prodüksiyon klibini ekle. Bu sürüm dosyayı proje alanına alır; tam video montajı için FFmpeg/kurgu entegrasyonu ayrıca kurulmalıdır.</p></div>
+        <input type="file" id="visualFile" accept="video/*,image/*"><button class="secondary" id="uploadBtn">Dosyayı projeye ekle</button><span id="uploadStatus" class="hint"></span>
+      </div>
+      <div class="panel approval">
+        <div><span class="eyebrow">YAYIN ÖNCESİ KONTROL</span><h3>Onay senin elinde.</h3><p>Kaydedilen içerik önce onay bekleyen taslaklara eklenir. Sen onaylamadan Instagram'a gönderilmez.</p></div>
+        <button class="primary" id="approveBtn">✓ Taslağı onay beklemeye gönder</button>
+      </div>
+    </section>
+
+    <section id="calendar" class="view"><div class="section-head"><div><span class="eyebrow">5 GÜNLÜK RUTİN</span><h3>Haftalık içerik planı</h3><p>İlk hafta için önerilen Hazen içerik akışı.</p></div><button class="secondary" id="seedBtn">Önerileri arşive ekle</button></div><div class="week-grid" id="weekGrid"></div></section>
+    <section id="library" class="view"><div class="section-head"><div><span class="eyebrow">CONTENT LIBRARY</span><h3>İçerik arşivi</h3><p>Taslaklarını düzenle, onayla veya dışa aktar.</p></div></div><div id="libraryList" class="content-list empty">Arşiv boş.</div></section>
+    <section id="analytics" class="view"><div class="section-head"><div><span class="eyebrow">GROWTH TRACKER</span><h3>Haftalık performans</h3><p>Instagram verilerini girerek büyümeyi takip et. Otomatik veri çekimi için Meta bağlantısı gerekir.</p></div></div>
+      <div class="panel metrics-form"><div><label>İzlenme</label><input id="views" type="number" min="0" placeholder="0"></div><div><label>Beğeni</label><input id="likes" type="number" min="0" placeholder="0"></div><div><label>Yorum</label><input id="comments" type="number" min="0" placeholder="0"></div><div><label>Yeni takipçi</label><input id="followers" type="number" min="0" placeholder="0"></div><button class="primary" id="saveMetrics">Verileri kaydet</button></div>
+      <div class="stats" id="metricCards"><article><small>TOPLAM İZLENME</small><strong>0</strong></article><article><small>ETKİLEŞİM</small><strong>0</strong></article><article><small>YENİ TAKİPÇİ</small><strong>0</strong></article><article><small>ÖNERİ</small><strong class="small-stat">Düzenli paylaş</strong></article></div><div class="panel"><h3>AI büyüme önerisi</h3><p id="recommendation">İlk performans verilerini eklediğinde içerik stratejini değerlendirebilirsin. Şimdilik haftada 5 Reels ve ilk 3 saniyede güçlü bir hook hedefle.</p></div>
+    </section>
+    <section id="settings" class="view"><div class="section-head"><div><span class="eyebrow">APP CONFIGURATION</span><h3>Bağlantılar & ayarlar</h3><p>Gizli anahtarları arayüzde paylaşma; sunucunun .env dosyasında tut.</p></div></div>
+      <div class="panel connection"><div><div class="conn-icon">✦</div><div><strong>OpenAI – Senaryo ve seslendirme</strong><p id="aiState">Bağlantı kontrol ediliyor…</p></div></div><span class="tag" id="aiBadge">KONTROL</span></div>
+      <div class="panel connection"><div><div class="conn-icon">◎</div><div><strong>Instagram Graph API</strong><p id="igState">Reels paylaşımı için Meta geliştirici ayarları gerekir.</p></div></div><span class="tag" id="igBadge">BAĞLI DEĞİL</span></div>
+      <div class="panel"><h3>Kurulum notları</h3><ol class="setup-list"><li><b>OpenAI:</b> .env dosyasına OPENAI_API_KEY ekle. Senaryo ve erkek Türkçe TTS üretimi etkinleşir.</li><li><b>Instagram:</b> Profesyonel Instagram hesabı (Creator/Business), Meta uygulaması, gerekli izinler ve uzun ömürlü erişim belirteci gerekir.</li><li><b>Video:</b> Instagram Graph API, yayınlanacak videoya erişebilen HTTPS URL ister. Dosyayı herkese açık güvenli bir depolama/CDN servisine yüklemelisin.</li><li><b>Güvenlik:</b> API anahtarlarını asla tarayıcı koduna veya herkese açık depoya koyma.</li></ol></div>
+      <div class="panel"><h3>Instagram'a yayınlama</h3><label>Herkese açık HTTPS video URL'si</label><input id="publishUrl" placeholder="https://.../reels.mp4"><label>Paylaşım açıklaması</label><textarea id="publishCaption" placeholder="Video açıklaması ve hashtagler"></textarea><label class="check"><input type="checkbox" id="publishConfirm"> Bu videonun yayınlanmasını onaylıyorum.</label><button class="primary" id="publishBtn">Instagram'da yayınla</button><p class="hint">Bu işlem gerçek paylaşım yapar. Yalnızca son kontrolünden sonra kullan.</p></div>
+    </section>
+    <footer>HAZEN PRODÜKTÖR ASİSTANI <span>v1.0 · Kontrollü üretim alanı</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body></html>
